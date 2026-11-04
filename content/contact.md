@@ -1,13 +1,16 @@
 ---
 title: Contact
-description: Replace this with one sentence on how to reach you.
+description: How to reach the pantry, and how to volunteer.
 nav: Contact
 order: 6
 ---
 
-Replace this with the best way to reach you and how soon people can expect an
-answer. Add a phone number or a mailing address here if you have one.
+Email is the best way to reach us. A volunteer reads it every few days, so
+allow up to three days for an answer. For food, just come to a distribution;
+you don't need to write first.
 
 ## Volunteer
 
-Replace this with what volunteers do and how to sign up, or delete this section.
+The Monday packing crew always needs hands, and on the first Saturday of each
+month we need a driver with a pickup for the food-bank run. Write to us with
+the shift you'd like.

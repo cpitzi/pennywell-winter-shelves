@@ -1,25 +1,30 @@
 ---
-title: Welcome to Your Organization
-description: Replace this with one sentence that says who you are and who you serve.
+title: Welcome to the Pennywell Street Pantry
+description: An all-volunteer food pantry in a church basement, open twice a week to anyone who needs groceries.
 nav: Home
 order: 1
 ---
 
-Replace this with two or three sentences that say who you are, who you serve,
-and where. Someone landing here for the first time should know within ten
-seconds whether they are in the right place.
+The Pennywell Street Pantry gives out groceries twice a week from a church
+basement on Pennywell Street. Anyone who needs food is welcome: there are no
+forms and no proof of income. Forty volunteers run it, and nobody is paid.
+
+*This site is a timed drill of a website template. The pantry, its address,
+and every person named here are fictional.*
 
 ## What we do
 
-Replace this with a short summary of your main work. The [programs page](/programs/)
-has room for the detail.
+Two distributions a week, a packing crew on Monday nights, and a winter drive
+that keeps the shelves full until the spring food-bank allocation arrives. The
+[programs page](/programs/) has the detail.
 
 ## Coming up
 
-Replace this with the next thing on your calendar, or point to the
-[events page](/events/).
+The fall food drive is Saturday, November 14, and the Winter Shelves 2026
+campaign runs through December 20. See the [events page](/events/) and the
+[campaign page](/campaign/).
 
 ## Help us keep going
 
-Replace this with one sentence on what a gift makes possible, then send people
-to the [donate page](/donate/).
+$25 fills one family's bag for a week. The [donate page](/donate/) shows how to
+give.

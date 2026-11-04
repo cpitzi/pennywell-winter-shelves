@@ -1,21 +1,22 @@
 ---
 title: Events
-description: Replace this with one sentence about your events.
+description: The fall food drive, packing days, and the weekly schedule.
 nav: Events
 order: 4
 ---
 
-Replace this with a line on how often you hold events and who is welcome.
-Take events off the list once they are over.
+Everyone is welcome at every event. Events come off this list once they are
+over.
 
 ## Upcoming
 
-- **Replace this with a date, e.g. Saturday, November 14, 10 am to 2 pm.**
-  Replace this with the event name, the place, and one line on what happens.
-- **Replace this with a date.** Replace this with the event name, the place,
-  and one line on what happens.
+- **Saturday, November 14, 10 am to 2 pm.** Fall food drive at the church hall.
+  Bring canned protein, cereal, or diapers; volunteers sort as it comes in.
+- **Saturday, December 12, 9 am to noon.** Winter Shelves packing day. A
+  double shift to stock the holiday weeks.
 
 ## Every week
 
-- Replace this with any recurring event, e.g. "Tuesdays, 4 to 7 pm: pantry
-  open at the church hall." Delete this section if there is none.
+- **Mondays, 6 to 8 pm:** packing.
+- **Tuesdays, 9 to 11 am:** distribution.
+- **Thursdays, 4 to 7 pm:** distribution.

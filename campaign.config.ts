@@ -18,11 +18,11 @@ const config: CampaignConfig = {
   //  2 = the plain organization site: home, about, programs, events, donate,
   //      and contact pages, each a Markdown file in ./content that you edit.
   //      Donate, contact, colors, siteUrl, and base below apply to both.
-  rung: 1,
+  rung: 2,
   organization: {
     // Rung 2 only; ignored on rung 1.
-    name: "Your Organization",
-    tagline: "One line that says who you are and who you serve.",
+    name: "Pennywell Street Pantry",
+    tagline: "An all-volunteer food pantry, open twice a week to anyone who needs groceries.",
     campaignPage: true, // keep the campaign below as a page at /campaign/
   },
 
