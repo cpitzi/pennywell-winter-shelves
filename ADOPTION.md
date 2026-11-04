@@ -9,11 +9,14 @@ domain, the processor account, and (if you chose that path) the AWS account.
 Nothing here is hosted by the party who set it up for you, so nobody else can
 take it down or hold it for ransom.
 
-**Time:** about an hour for the Pages path, often less — but nobody has
-recorded a receipt yet, so treat that as a guess until the table at the bottom
-says otherwise. See [Prerequisites](#prerequisites) for what tends to be slow.
+**Time:** allow about an hour for the Pages path the first time. The one run
+on record took three minutes and one second, for an operator who had the intake
+answers ready and the tooling installed
+([receipt](receipts/2026-10-12-agent-run.md)); the deploy workflow was the
+slowest step at under a minute. See [Prerequisites](#prerequisites) for what
+tends to be slow on a first run.
 
-**Status of this runbook:** never run — see [Receipt](#receipt)
+**Status of this runbook:** run once, 2026-10-12 — see [Receipt](#receipt)
 
 ## What you get
 
@@ -38,14 +41,55 @@ the box.
 | Your payment processor account and the money | You |
 | Your AWS account (S3 path only) | You |
 
+## Rung 2: the plain organization site
+
+**Skip this if** one campaign page is all you need. That page is rung 1, the
+default; the kit comes in rungs, steps you take one at a time, and you can
+climb to rung 2 whenever you're ready.
+
+**What you get:** a home page plus about, programs, events, donate, and
+contact pages, with the same header menu and footer on every page. You can
+keep the campaign page as a seventh page at `/campaign/`. Each page is a
+Markdown file in [`content/`](content/README.md), which is plain text with a
+few marks for headings, lists, and links. The donate page uses the same
+processor-hosted button or widget as rung 1, so card data still never touches
+your site.
+
+**What it costs:** the same as rung 1. $0 on GitHub Pages; on S3 +
+CloudFront, AWS charges for a few more small files.
+
+**How long:** no rung-2 run has been timed yet. The setup is the rung-1 drill
+plus one setting, and the rest is writing six short pages, so the honest answer
+depends on how much of that writing you already have. The
+[rung-2 drill](DRY-RUN.md#optional-second-drill--rung-2-the-organization-site)
+is timed on its own clock so this document can give you a real number once
+someone has run it.
+
+**How to switch:** set `rung: 2` in `campaign.config.ts`, fill in the
+`organization` block next to it, then answer the rung-2 questions in
+[`INTAKE.md`](INTAKE.md#7-rung-2--the-organization-site) and put the answers in
+the files in `content/`.
+
+**Already have a site?** The [rescue import](docs/rescue-import.md) moves a
+WordPress or Squarespace export onto these pages, and its runbook covers Wix,
+Weebly, Google Sites, and a site you've lost access to.
+
+> **Heads up.** Switching moves the campaign off the front page. Links people
+> already shared to your site's address now land on the organization's home
+> page, and the campaign lives at `/campaign/`.
+
 ## What this is not
 
 - **Not a payment processor.** The donate section links to or embeds your
   processor's hosted page. Card data, PCI scope, and the money stay with the
   processor — not with this site.
-- **Not a CMS.** There is no admin panel, no database, and no login. You edit
-  `campaign.config.ts` in the repository and push.
-- **Not multi-page.** This is a single campaign landing page.
+- **Not a CMS** (a content management system, like WordPress). There is no
+  admin panel, no database, and no login. You edit `campaign.config.ts` (and,
+  on rung 2, the Markdown files in `content/`) in the repository and push.
+- **One page on rung 1; a handful on rung 2.** Rung 1 is a single campaign
+  landing page. Rung 2 is six pages about your organization, per
+  [ADR-0004](docs/adr/0004-second-rung-the-plain-organization-site.md). Neither
+  is meant to grow into a big site.
 
 ## Prerequisites
 
@@ -110,21 +154,22 @@ has a check: something concrete you can confirm before moving to the next one.
 - Click the donate button or widget. You reach your processor's hosted donation
   page.
 - Test contact: click the email link or submit the volunteer form.
-- Run Lighthouse or `npm run a11y` against the live URL. No serious
-  accessibility errors.
+- Run Lighthouse, or `npm run a11y -- <your live URL>` after a local
+  `npm run build` of the same commit. That checks every page the build
+  produced against the live site. No serious accessibility errors.
 
 ## Receipt
 
 | Field | Value |
 |---|---|
-| Date | |
-| Operator | |
-| Version tested | |
-| Deploy target | |
-| Total elapsed | |
-| Slowest step | |
-| All checks green | |
-| Notes | |
+| Date | 2026-10-12 |
+| Operator | agent run on the maintainer's personal account ([full receipt](receipts/2026-10-12-agent-run.md)) |
+| Version tested | `dd03018` |
+| Deploy target | GitHub Pages, project site, no custom domain |
+| Total elapsed | 3 min 01 s |
+| Slowest step | the Pages deploy workflow, 55 s |
+| All checks green | Partly; no test donation was made (no processor sandbox), and the `mailto:` link was rendered, not clicked |
+| Notes | Two defects filed: #19 (the first run is red before Pages is enabled) and #20 (`npm run a11y` against the live URL). The kit maintainers' runs are recorded under [`receipts/`](receipts/README.md); this table is yours to overwrite in your copy. |
 
 ## Teardown
 
@@ -147,6 +192,7 @@ To remove the site completely:
 
 - [ ] Every placeholder in `campaign.config.ts` has been replaced with your
       campaign's real content.
+- [ ] On rung 2: no page in `content/` still says "Replace this."
 - [ ] The donate section reaches your processor's hosted page (tested with a
       real click).
 - [ ] The live site loads over HTTPS on your Pages URL or custom domain.
